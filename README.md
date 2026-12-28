@@ -1,61 +1,77 @@
-# Video Conferencing Application
+# Video Conferencing Application | DevOps & Agentic AI Project
 
-A full-stack **video conferencing application** built using the MERN stack and deployed as a containerized application using **Docker and Kubernetes**. The project also includes **Prometheus and Grafana monitoring**, installed and managed using **Helm**.
+A full-stack **video conferencing application** built using the MERN stack and deployed using **Docker and Kubernetes**. The project integrates **Prometheus and Grafana for Kubernetes monitoring** and an **Ollama-based Agentic AI assistant** for natural-language DevOps monitoring and troubleshooting.
 
 ## 🚀 Features
 
-* User authentication
-* Create and join video meetings
-* Real-time video and audio communication
-* Meeting history
-* Real-time signaling using Socket.IO
-* Responsive React frontend
-* Node.js and Express backend
-* MongoDB database
-* Docker containerization
-* Kubernetes deployment
-* Kubernetes Ingress
-* Persistent MongoDB storage
-* Prometheus monitoring
-* Grafana dashboards
-* Helm-based monitoring installation
+- User authentication
+- Create and join video meetings
+- Real-time video and audio communication
+- Meeting history
+- Real-time signaling using Socket.IO
+- Responsive React frontend
+- Node.js and Express backend
+- MongoDB database
+- Docker containerization
+- Docker Hub image management
+- Kubernetes application deployment
+- Kubernetes Ingress for external access
+- Persistent MongoDB storage using PV and PVC
+- Helm-based Kubernetes package management
+- Prometheus metrics collection
+- Grafana monitoring dashboards
+- Alertmanager integration
+- Ollama-based AI agent integration
+- AI-assisted Kubernetes monitoring and troubleshooting
 
 ## 🛠️ Technology Stack
 
 ### Frontend
-
-* React.js
-* Material UI
-* Axios
-* Socket.IO Client
-* WebRTC
-* Nginx
+- React.js
+- Material UI
+- Axios
+- Socket.IO Client
+- WebRTC
+- Nginx
 
 ### Backend
-
-* Node.js
-* Express.js
-* Socket.IO
-* Mongoose
+- Node.js
+- Express.js
+- Socket.IO
+- Mongoose
 
 ### Database
+- MongoDB
 
-* MongoDB
+### DevOps & Containerization
+- Linux
+- Git & GitHub
+- Docker
+- Docker Hub
+- Kubernetes
+- Minikube
+- Helm
 
-### DevOps & Monitoring
+### Kubernetes Components
+- Pods
+- Deployments
+- Services
+- Ingress
+- Namespaces
+- Persistent Volumes (PV)
+- Persistent Volume Claims (PVC)
+- ConfigMaps
+- Secrets
+- RBAC
 
-* Docker
-* Docker Hub
-* Kubernetes
-* Kubernetes Pods
-* Kubernetes Deployments
-* Kubernetes Services
-* Kubernetes Ingress
-* Persistent Volumes (PV)
-* Persistent Volume Claims (PVC)
-* Helm
-* Prometheus
-* Grafana
+### Monitoring & AI
+- Prometheus
+- Grafana
+- Alertmanager
+- Kubernetes Metrics
+- Ollama
+- Python
+- Agentic AI
 
 ---
 
@@ -68,7 +84,7 @@ Frontend Code
      ↓
 Frontend Dockerfile
      ↓
-Docker Image
+Frontend Docker Image
      ↓
 Frontend Container
 
@@ -76,18 +92,20 @@ Backend Code
      ↓
 Backend Dockerfile
      ↓
-Docker Image
+Backend Docker Image
      ↓
 Backend Container
 ```
 
-MongoDB uses a MongoDB Docker image with persistent storage.
+Docker images are pushed to Docker Hub and used by Kubernetes for application deployment.
+
+MongoDB runs using a MongoDB container image with persistent storage configured through Kubernetes storage resources.
 
 ---
 
 ## ☸️ Kubernetes Deployment
 
-Docker images are deployed on Kubernetes using Deployments.
+The containerized application is deployed on Kubernetes using Deployments, Pods, and Services.
 
 ```text
 Docker Image
@@ -99,154 +117,245 @@ Pod
 Container
      ↓
 Service
+     ↓
+Ingress
+     ↓
+User
 ```
 
 ### Kubernetes Components
 
-* **Frontend Deployment** – manages React/Nginx Pods
-* **Backend Deployment** – manages Node.js/Express Pods
-* **MongoDB Deployment** – manages MongoDB Pod
-* **Services** – provide communication between Pods
-* **Ingress** – routes external traffic
-* **PV/PVC** – provides persistent MongoDB storage
-* **Namespace** – isolates application resources
+- **Frontend Deployment** – manages React/Nginx application Pods.
+- **Backend Deployment** – manages Node.js/Express application Pods.
+- **MongoDB Deployment** – manages the MongoDB workload.
+- **Services** – enable communication between application components.
+- **Ingress** – routes external HTTP traffic to frontend and backend services.
+- **Persistent Volume (PV)** – provides storage resources.
+- **Persistent Volume Claim (PVC)** – requests persistent storage for MongoDB.
+- **Namespace** – separates and organizes application resources.
+- **ConfigMaps and Secrets** – manage application configuration and sensitive values.
+- **RBAC** – controls access to Kubernetes resources.
 
 ### Kubernetes Architecture
 
-
+The application runs inside a Kubernetes cluster using a single-node Minikube setup.
 
 ---
 
 ## 📊 Monitoring with Prometheus & Grafana
 
-The Kubernetes cluster is monitored using **Prometheus and Grafana**.
+The Kubernetes cluster is monitored using **Prometheus and Grafana**, installed and managed through Helm.
 
-Prometheus collects Kubernetes metrics, while Grafana provides dashboards for visualizing cluster and application resource usage.
+Prometheus collects Kubernetes metrics, while Grafana provides dashboards for visualizing cluster resource usage and workload health.
 
-### Helm
+### Helm Installation
 
-The Prometheus and Grafana monitoring stack was installed using the **kube-prometheus-stack Helm chart**.
-
-Example:
+The monitoring stack is installed using the `kube-prometheus-stack` Helm chart.
 
 ```bash
-helm install prometheus-stack \
-  prometheus-community/kube-prometheus-stack \
-  --namespace monitoring
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+
+helm repo update
+
+helm upgrade --install monitoring prometheus-community/kube-prometheus-stack \
+  --namespace monitoring \
+  --create-namespace
 ```
 
-The monitoring stack includes:
+### Monitoring Stack Components
 
-* Prometheus
-* Grafana
-* Alertmanager
-* Kubernetes metrics exporters
-* Prometheus Operator
+- **Prometheus** – collects and stores monitoring metrics.
+- **Grafana** – visualizes metrics through dashboards.
+- **Alertmanager** – handles alerts generated by Prometheus.
+- **Node Exporter** – collects node-level system metrics.
+- **Kube-State-Metrics** – exposes Kubernetes object and workload metrics.
+- **Prometheus Operator** – manages Prometheus monitoring resources.
 
-### Grafana Dashboard
+### Grafana Monitoring
 
-Grafana is used to monitor Kubernetes resources such as:
+Grafana dashboards provide visibility into Kubernetes resources, including:
 
-* CPU utilization
-* Memory utilization
-* CPU requests
-* CPU limits
-* Pod count
-* Namespace resource usage
-* Kubernetes workloads
-
-
-
-The dashboard provides visibility into namespaces such as:
-
-```text
-ingress-nginx
-kube-system
-monitoring
-zoom-app
-```
+- CPU utilization
+- Memory utilization
+- CPU requests and limits
+- Pod status and count
+- Namespace resource usage
+- Kubernetes workloads
+- Node-level resource utilization
 
 ---
 
-## 🔄 Complete Deployment & Monitoring Flow
+## 🤖 Agentic AI for DevOps Monitoring
+
+An **Ollama-based AI agent** is integrated into the Kubernetes environment to assist with DevOps monitoring and troubleshooting.
+
+The agent uses a Python-based application and a locally hosted language model through Ollama to understand natural-language questions and retrieve relevant infrastructure information.
+
+### AI Agent Capabilities
+
+- Check the number of running Kubernetes Pods.
+- Identify Pods that are not running.
+- Inspect Pod restart counts.
+- Retrieve Kubernetes workload information.
+- Query Prometheus metrics.
+- Assist with basic infrastructure troubleshooting.
+
+### Example Interaction
 
 ```text
-                 Source Code
-                      │
-                      ▼
-                Dockerfile
-                      │
-                      ▼
-                Docker Image
-                      │
-                      ▼
-                 Docker Hub
-                      │
-                      ▼
-             Kubernetes Deployment
-                      │
-                      ▼
-                     Pod
-                      │
-                ┌─────┴─────┐
-                ▼           ▼
-           Container    Container
-                │
-                ▼
-              Service
-                │
-                ▼
-             Ingress
-                │
-                ▼
-               User
+User:
+How many Pods are running in the cluster?
+
+AI Agent:
+Retrieves Kubernetes Pod information
+       ↓
+Analyzes the results
+       ↓
+Returns the number of running Pods
+```
+
+Another example:
+
+```text
+User:
+Which Pods have restarted?
+
+AI Agent:
+Queries Kubernetes information
+       ↓
+Checks Pod restart counts
+       ↓
+Identifies affected Pods
+       ↓
+Provides the results
+```
+
+The AI agent uses controlled, read-only access to Kubernetes and monitoring information rather than unrestricted cluster access.
+
+---
+
+## 🔄 Complete DevOps Architecture & Workflow
+
+```text
+                  Source Code
+                       │
+                       ▼
+                  Git & GitHub
+                       │
+                       ▼
+                   Dockerfile
+                       │
+                       ▼
+                 Docker Images
+                       │
+                       ▼
+                   Docker Hub
+                       │
+                       ▼
+              Kubernetes Cluster
+                       │
+              ┌────────┴────────┐
+              ▼                 ▼
+        Frontend Pod       Backend Pod
+              │                 │
+              ▼                 ▼
+        Frontend Service   Backend Service
+              │                 │
+              └────────┬────────┘
+                       │
+                       ▼
+                    Ingress
+                       │
+                       ▼
+                     User
+
+              MongoDB Deployment
+                       │
+                       ▼
+                  Persistent
+                  Storage (PV/PVC)
 
 
-       Kubernetes Monitoring
-                │
-                ▼
-              Helm
-                │
-        ┌───────┴────────┐
-        ▼                ▼
-   Prometheus          Grafana
-   Metrics             Dashboard
-        │                │
-        └───────┬────────┘
-                ▼
-       Cluster Monitoring
+             Kubernetes Monitoring
+                       │
+                       ▼
+                      Helm
+                       │
+              ┌────────┴────────┐
+              ▼                 ▼
+          Prometheus          Grafana
+          Metrics             Dashboards
+              │
+              ▼
+          Alertmanager
+
+
+                Agentic AI
+                    │
+                    ▼
+                  Ollama
+                    │
+                    ▼
+             Python AI Agent
+                    │
+             ┌──────┴──────┐
+             ▼             ▼
+         Kubernetes    Prometheus
+         Information     Metrics
+             │             │
+             └──────┬──────┘
+                    ▼
+          AI-Assisted DevOps
+             Monitoring
+          & Troubleshooting
 ```
 
 ## 🎯 Project Objective
 
-The objective of this project is to develop and deploy a video conferencing application while gaining practical experience in **full-stack development, containerization, Kubernetes orchestration, and cloud-native monitoring**.
+The objective of this project is to build and deploy a full-stack video conferencing application while implementing practical **DevOps, Kubernetes, cloud-native monitoring, and Agentic AI concepts**.
 
-The project demonstrates the complete workflow from application source code to Docker images, Kubernetes deployment, external access through Ingress, persistent database storage, and monitoring through Prometheus and Grafana.
+The project demonstrates the complete workflow from application development and Docker containerization to Kubernetes orchestration, external traffic routing, persistent database storage, infrastructure monitoring, and AI-assisted DevOps operations.
 
 ## 📌 DevOps Workflow
 
-```text
-Code
- ↓
-Docker
- ↓
-Docker Image
- ↓
-Docker Hub
- ↓
-Kubernetes
- ↓
-Deployment
- ↓
-Pods
- ↓
-Services
- ↓
-Ingress
- ↓
-Prometheus
- ↓
-Grafana
-```
+Application Development
+          ↓
+       GitHub
+          ↓
+        Docker
+          ↓
+    Docker Images
+          ↓
+      Docker Hub
+          ↓
+     Kubernetes
+          ↓
+     Deployments
+          ↓
+         Pods
+          ↓
+       Services
+          ↓
+       Ingress
+          ↓
+      Application
 
-****************************************************
+          ↓
+         Helm
+          ↓
+     Prometheus
+          ↓
+       Grafana
+          ↓
+   Cluster Monitoring
+
+          ↓
+      Ollama AI
+          ↓
+      Python Agent
+          ↓
+  Kubernetes + Prometheus
+          ↓
+  AI-Assisted DevOps
+
+
